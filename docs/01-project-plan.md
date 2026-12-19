@@ -1,0 +1,132 @@
+# e-MART: Project Plan
+
+**Version:** 2.0
+**Last updated:** 19 Dec 2026
+**Status:** Fresh restart: new folder, new repository. Requirements and database design carried over.
+
+## 1. Goal
+
+I am rebuilding e-MART, an online store originally built as a CDAC group project, as a solo full-stack application from scratch. The target is a functional, tested and deployed MVP by **31 Dec 2026**, where I can explain every layer from the React UI down to the database.
+
+The repository is public from day one, so it can be linked on my resume while the work is in progress. The README always shows the current status honestly.
+
+## 2. Technology Stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | React (JavaScript, Vite), HTML, CSS |
+| Backend | ASP.NET Core Web API (.NET 10 LTS), C# |
+| Data access | Entity Framework Core 10 (Code First, migrations) |
+| Database | Microsoft SQL Server 2022 Express (local), Azure SQL (cloud) |
+| Authentication | JWT |
+| Testing | xUnit (backend), Postman (API) |
+| Source control | Git and GitHub (monorepo, feature branches, pull requests) |
+| Hosting | Microsoft Azure: App Service (API), Azure SQL, Static Web Apps (React) |
+| CI/CD | GitHub Actions |
+
+### Stack decisions
+
+- **.NET 10 instead of .NET 8:** .NET 8 reached end of support on 10 Nov 2026. .NET 10 is the current LTS release.
+- **Layered monolith instead of microservices:** a single deployable API with clear layers is the right size for this scope. Microservices would add network, deployment and data-consistency complexity without a real benefit.
+- **Three backend projects (Api → Business → Data):** the compiler enforces the dependency direction, so a controller cannot use the DbContext directly. Clean Architecture was considered and rejected as overengineering for this MVP.
+- **Monorepo:** one repository with `backend/`, `frontend/` and `docs/`. One history and one README for the whole application. Separate repositories make sense only when separate teams ship on separate schedules.
+- **JavaScript instead of TypeScript:** keeps the frontend learning curve focused on React itself. TypeScript is a candidate for a later iteration.
+
+## 3. Repository Structure
+
+```
+emart/
+├── backend/
+│   ├── src/
+│   │   ├── EMart.Api/          controllers, middleware, Program.cs
+│   │   ├── EMart.Business/     services, DTOs, validation, business rules
+│   │   └── EMart.Data/         entities, DbContext, migrations
+│   └── tests/
+│       └── EMart.Tests/        xUnit tests
+├── frontend/                   React + Vite
+├── docs/                       plan, requirements, DB design, architecture, API, notes
+├── .gitignore
+├── .gitattributes
+└── README.md
+```
+
+## 4. MVP Scope
+
+### Must have
+- User registration and login (JWT)
+- Category and subcategory browsing
+- Product list with brand and price-range filters
+- Cart: add item, change quantity, remove item
+- Checkout with member price vs cardholder price, and e-points (earn and redeem), executed in a database transaction
+- Simulated payment
+- Printable invoice page
+- Deployment to Azure with CI/CD
+
+### If time permits
+- Invoice emailed to the customer
+- Invoice as PDF
+- Store pickup selection
+
+### Out of scope
+- Legacy browser support (IE6, Netscape) listed in the original BRD
+- Multilingual site
+- e-MART card application form
+- Static pages (About, Careers, Partners, Contact)
+- Admin panel
+- Real payment gateway
+
+## 5. Milestones
+
+Planned at about 5–6 hours per day. If a day runs short, scope is cut (fewer tests, simpler UI), never understanding.
+
+| Date | Phase | Milestone | Status |
+|---|---|---|---|
+| Sat 19 Dec | 0 | Local repository, docs, first commits, pushed to public GitHub repo | |
+| Sun 20 Dec | 1 | Solution and projects, entities, DbContext, Fluent API, migrations, seed data | |
+| Mon 21 Dec | 2 | Catalog API: categories, products, brand and price filters | |
+| Tue 22 Dec | 3 | Registration, password hashing, login, JWT | |
+| Wed 23 Dec | 4 | Cart API | |
+| Thu 24 Dec | 5 | Checkout API: pricing, e-points, simulated payment, order in one transaction | |
+| Fri 25 Dec | 6 | Global exception handling, validation, logging, unit tests | |
+| Sat 26 Dec | 7 | React setup, routing, category and product pages | |
+| Sun 27 Dec | 7 | Login, registration and cart UI | |
+| Mon 28 Dec | 7 | Checkout and invoice UI, end-to-end flow | |
+| Tue 29 Dec | 8 | Azure deployment and GitHub Actions CI/CD | |
+| Wed 30 Dec | 9 | README, architecture doc, screenshots, interview prep | |
+| Thu 31 Dec | | Buffer, MVP complete | |
+
+## 6. Working Method
+
+Every phase follows the same loop: concept (why, what, how) → build together → assignment → review → commit → update docs → interview questions.
+
+- `main` always builds and runs.
+- Each phase is built on a feature branch (`feature/catalog-api`) and merged through a pull request.
+- Commit messages follow Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`, `test:`, `refactor:`).
+- Secrets (connection strings, JWT key) never go into the repository: User Secrets locally, App Service configuration in Azure.
+
+## 7. Documentation
+
+| File | Content |
+|---|---|
+| `docs/01-project-plan.md` | This plan |
+| `docs/02-requirements.md` | Actors, business rules, user stories, BRD gaps |
+| `docs/03-database-design.md` | ER diagram, tables, constraints, design decisions |
+| `docs/04-architecture.md` | Layers and the request flow from React to SQL Server (Phase 1) |
+| `docs/05-api-reference.md` | Endpoints, requests, responses, status codes (from Phase 2) |
+| `docs/notes/` | One learning note per phase, with interview Q&A |
+
+## 8. Open Points in the Requirements
+
+- **e-points:** the BRD says cardholders earn e-points equal to 10% of the purchase amount, but does not define whether points are earned on the part of a purchase paid with points. Decision: earned on the money part only (BR-3).
+- **Invoice:** the BRD says the invoice should *preferably* be a PDF; the synopsis requires an emailed copy. Both are in "if time permits".
+
+## 9. Development Environment (verified 19 Dec 2026)
+
+| Tool | Version |
+|---|---|
+| OS | Windows 11 |
+| .NET SDK | 10.0.400 (runtimes 8.0.30, 9.0.19, 10.0.11) |
+| Node.js / npm | 26.13.1 / 11.20.0 |
+| SQL Server | 2022 Express (16.0.1000.6), SSMS 22 |
+| IDEs | Visual Studio 2026, VS Code 1.151.1 |
+| Git | 2.54.0 |
