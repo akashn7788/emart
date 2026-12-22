@@ -1,12 +1,12 @@
 # e-MART: Project Plan
 
-**Version:** 2.0
-**Last updated:** 19 Dec 2026
-**Status:** Fresh restart: new folder, new repository. Requirements and database design carried over.
+**Version:** 2.2
+**Last updated:** 22 Dec 2026
+**Status:** Phase 0 complete. Repository public at https://github.com/akashn7788/emart. Phase 1 next.
 
 ## 1. Goal
 
-I am rebuilding e-MART, an online store originally built as a CDAC group project, as a solo full-stack application from scratch. The target is a functional, tested and deployed MVP by **31 Dec 2026**, where I can explain every layer from the React UI down to the database.
+I am rebuilding e-MART, an online store originally built as a CDAC group project, as a solo full-stack application from scratch. The target is a functional, tested and deployed MVP by **2 Jan 2027**, where I can explain every layer from the React UI down to the database.
 
 The repository is public from day one, so it can be linked on my resume while the work is in progress. The README always shows the current status honestly.
 
@@ -77,23 +77,32 @@ emart/
 
 ## 5. Milestones
 
-Planned at about 5–6 hours per day. If a day runs short, scope is cut (fewer tests, simpler UI), never understanding.
+### Availability
+
+- **22–23 Dec:** office days, about 5–6 hours per day on e-MART.
+- **24 Dec – 4 Jan:** leave. About half of each day on e-MART; the other half on interview preparation and other learning.
+- The learning notes in `docs/notes/` double as interview preparation, so the two halves support each other.
+
+If a day runs short, scope is cut (fewer tests, simpler UI), never understanding.
+
+Phase 0 took two days and 21 Dec was missed, so later phases moved two days. The MVP target moved from 31 Dec to 2 Jan, with 3–4 Jan kept as buffer before office resumes.
 
 | Date | Phase | Milestone | Status |
 |---|---|---|---|
-| Sat 19 Dec | 0 | Local repository, docs, first commits, pushed to public GitHub repo | |
-| Sun 20 Dec | 1 | Solution and projects, entities, DbContext, Fluent API, migrations, seed data | |
-| Mon 21 Dec | 2 | Catalog API: categories, products, brand and price filters | |
-| Tue 22 Dec | 3 | Registration, password hashing, login, JWT | |
-| Wed 23 Dec | 4 | Cart API | |
-| Thu 24 Dec | 5 | Checkout API: pricing, e-points, simulated payment, order in one transaction | |
-| Fri 25 Dec | 6 | Global exception handling, validation, logging, unit tests | |
-| Sat 26 Dec | 7 | React setup, routing, category and product pages | |
-| Sun 27 Dec | 7 | Login, registration and cart UI | |
-| Mon 28 Dec | 7 | Checkout and invoice UI, end-to-end flow | |
-| Tue 29 Dec | 8 | Azure deployment and GitHub Actions CI/CD | |
-| Wed 30 Dec | 9 | README, architecture doc, screenshots, interview prep | |
-| Thu 31 Dec | | Buffer, MVP complete | |
+| Sat 19 – Sun 20 Dec | 0 | Local repository, docs, first commits, pushed to public GitHub repo | ✅ Done (3 commits) |
+| Tue 22 Dec | 1 | Branch protection, first feature branch and pull request, solution and projects | |
+| Wed 23 Dec | 1 | Entities, DbContext, Fluent API, migrations, seed data | |
+| Thu 24 Dec | 2 | Catalog API: categories, products, brand and price filters | |
+| Fri 25 Dec | 3 | Registration, password hashing, login, JWT | |
+| Sat 26 Dec | 4 | Cart API | |
+| Sun 27 Dec | 5 | Checkout API: pricing, e-points, simulated payment, order in one transaction | |
+| Mon 28 Dec | 6 | Global exception handling, validation, logging, unit tests | |
+| Tue 29 Dec | 7 | React setup, routing, category and product pages | |
+| Wed 30 Dec | 7 | Login, registration and cart UI | |
+| Thu 31 Dec | 7 | Checkout and invoice UI, end-to-end flow | |
+| Fri 1 Jan | 8 | Azure deployment and GitHub Actions CI/CD | |
+| Sat 2 Jan | 9 | README, architecture doc, screenshots. MVP complete | |
+| Sun 3 – Mon 4 Jan | | Buffer | |
 
 ## 6. Working Method
 
@@ -113,7 +122,7 @@ Every phase follows the same loop: concept (why, what, how) → build together �
 | `docs/03-database-design.md` | ER diagram, tables, constraints, design decisions |
 | `docs/04-architecture.md` | Layers and the request flow from React to SQL Server (Phase 1) |
 | `docs/05-api-reference.md` | Endpoints, requests, responses, status codes (from Phase 2) |
-| `docs/notes/` | One learning note per phase, with interview Q&A |
+| `docs/notes/` | One learning note per phase, with interview Q&A (`phase-0-git-basics.md` done) |
 
 ## 8. Open Points in the Requirements
 
