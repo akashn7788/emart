@@ -2,7 +2,7 @@
 
 An online store where customers browse products by category, filter by brand and price, and check out with a cart. Members pay the MRP; e-MART loyalty cardholders get a lower price and earn and redeem e-points.
 
-> **Status: in progress.** Built step by step as a full-stack learning project. MVP target: 31 Dec 2026.
+> **Status: in progress.** Built step by step as a full-stack learning project. MVP target: 2 Jan 2027.
 > See the [project plan](docs/01-project-plan.md) for the current milestone.
 
 ## Features (MVP)
