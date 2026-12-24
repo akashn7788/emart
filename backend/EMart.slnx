@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/EMart.Api/EMart.Api.csproj" />
+    <Project Path="src/EMart.Business/EMart.Business.csproj" />
+    <Project Path="src/EMart.Data/EMart.Data.csproj" />
+  </Folder>
+</Solution>
